@@ -1,0 +1,32 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.env
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.corecoder_history
+.researchmind_history
+.DS_Store
+dist/
+.pytest_cache/
+.tmp/
+
+# Local research data and generated indexes
+papers/
+.paperagent_index/
+.paperagent_library/
+.researchmind_index/
+.researchmind_library/
+*.faiss
+*.pkl
+
+# OS/editor noise
+.idea/
+.vscode/

@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "researchmind"
+version = "0.3.0"
+description = "Research-oriented paper agent with coding-agent foundations and paper library management."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Pepper66" },
+]
+keywords = ["ai", "agent", "research", "paper", "rag", "llm"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Indexing",
+    "Topic :: Terminals",
+]
+dependencies = [
+    "openai>=1.0",
+    "rich>=13.0",
+    "prompt_toolkit>=3.0",
+    "python-dotenv>=1.0",
+    "pymupdf>=1.24",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["corecoder", "researchmind"]
+
+[project.optional-dependencies]
+litellm = ["litellm>=1.60.0,<2.0.0"]
+paper = [
+    "numpy>=1.24",
+    "pillow>=10.0",
+    "pytesseract>=0.3.10",
+    "sentence-transformers>=3.0",
+    "langchain-community>=0.3",
+    "langchain-text-splitters>=0.3",
+    "langchain-huggingface>=0.1",
+    "faiss-cpu>=1.8",
+    "streamlit>=1.36",
+]
+dev = ["pytest>=7.0", "build>=1.2", "twine>=5.0"]
+
+[project.scripts]
+researchmind = "corecoder.cli:main"
+corecoder = "corecoder.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Pepper66/researchMind"
+Repository = "https://github.com/Pepper66/researchMind"
+Issues = "https://github.com/Pepper66/researchMind/issues"
